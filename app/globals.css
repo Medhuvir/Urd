@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300;1,9..40,400&display=swap');
+
+/* ─── DN Creative Brand Tokens ─────────────────────────────────────────── */
+:root {
+  --dn-black: #0A0A0A;
+  --dn-white: #F5F3EE;
+  --dn-orange: #FF5E1A;
+  --dn-orange-dim: #CC4C16;
+  --dn-orange-light: #FF8050;
+  --dn-gray-mid: #6B6B6B;
+  --dn-gray-light: #C8C6C0;
+  --dn-gray-dark: #1E1E1E;
+  --dn-surface: #111111;
+  --dn-border: rgba(245, 243, 238, 0.08);
+  --dn-border-subtle: rgba(245, 243, 238, 0.04);
+
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+/* ─── Reset & Base ──────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--dn-black);
+  color: var(--dn-white);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--dn-black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--dn-gray-dark);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dn-gray-mid);
+}
+
+/* ─── Typography Utilities ──────────────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.4;
+  font-weight: 500;
+}
+
+.section-label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dn-gray-mid);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 0.5px;
+  background: var(--dn-border);
+}
+
+/* ─── Topographic Texture ───────────────────────────────────────────────── */
+.topo-texture {
+  position: relative;
+  overflow: hidden;
+}
+.topo-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cpath d='M0,80 Q50,60 100,80 Q150,100 200,80 Q250,60 300,80 Q350,100 400,80' fill='none' stroke='%23FF5E1A' stroke-width='0.5' opacity='0.6'/%3E%3Cpath d='M0,100 Q60,75 120,100 Q180,125 240,100 Q300,75 360,100 Q380,108 400,100' fill='none' stroke='%23FF5E1A' stroke-width='0.5' opacity='0.6'/%3E%3Cpath d='M0,120 Q70,90 140,120 Q210,150 280,120 Q340,95 400,120' fill='none' stroke='%23FF5E1A' stroke-width='0.5' opacity='0.5'/%3E%3Cpath d='M0,60 Q40,45 80,60 Q120,75 160,60 Q200,45 240,60 Q280,75 320,60 Q360,45 400,60' fill='none' stroke='%23FF5E1A' stroke-width='0.5' opacity='0.4'/%3E%3Cpath d='M0,140 Q80,105 160,140 Q240,175 320,140 Q360,123 400,140' fill='none' stroke='%23FF5E1A' stroke-width='0.5' opacity='0.4'/%3E%3Cpath d='M-20,40 Q30,28 80,40 Q130,52 180,40 Q230,28 280,40 Q330,52 380,40 Q410,32 440,40' fill='none' stroke='%23FF5E1A' stroke-width='0.5' opacity='0.3'/%3E%3Cpath d='M0,160 Q90,120 180,160 Q270,200 360,160 Q385,148 400,160' fill='none' stroke='%23FF5E1A' stroke-width='0.5' opacity='0.3'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 400px 200px;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+}
+.topo-texture > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Animations ────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
